@@ -43,35 +43,31 @@ List of Text Chunks
 
 ## API Endpoints
 
+All endpoints are handled by the `/api/file-upload` controller mapping and accept multipart form data with a field named `file`.
+
 ### 1. Upload a PDF
 
 **Method:** `POST`
 
-**Endpoint:** `/api/files/upload`
+**Endpoint:** `/api/file-upload/upload`
 
-Upload a file using `multipart/form-data` with the form field named `file`.
-
-The endpoint returns basic information about the uploaded file, such as its filename, size, and content type.
+Returns basic information about the uploaded file, such as its filename, size, and content type.
 
 ### 2. Extract PDF Text
 
 **Method:** `POST`
 
-**Endpoint:** `/api/files/extract-text`
+**Endpoint:** `/api/file-upload/extract-text`
 
-Upload a PDF using `multipart/form-data`.
-
-The endpoint extracts text from the PDF and returns the filename, character count, and extracted text.
+Extracts text from the PDF and returns the filename, character count, and extracted text.
 
 ### 3. Generate Text Chunks
 
 **Method:** `POST`
 
-**Endpoint:** `/api/files/chunk`
+**Endpoint:** `/api/file-upload/chunk`
 
-Upload a PDF using `multipart/form-data`.
-
-The endpoint extracts its text, divides it into chunks, and returns the filename, total character count, total number of chunks, and chunk contents.
+Extracts PDF text, divides it into chunks, and returns the filename, total character count, total number of chunks, and chunk contents.
 
 The current chunking configuration uses:
 
